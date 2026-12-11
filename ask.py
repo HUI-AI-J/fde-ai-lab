@@ -16,7 +16,7 @@ def ask_ai(question):
     print(f"你问：{question}")
     
     response = client.chat.completions.create(
-        model=os.getenv("LLM_MODEL"),
+        model=str(os.getenv("LLM_MODEL", "deepseek-chat")),
         messages=[
             {"role": "user", "content": question}
         ]
