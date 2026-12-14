@@ -40,7 +40,7 @@ embedding_func = SentenceTransformerEmbeddingFunction(model_name="BAAI/bge-small
 # 把模型绑定到我们的集合上
 collection = chroma_client.create_collection(
     name="company_policy",
-    embedding_function=embedding_func # 告诉数据库：用这个中文模型
+    embedding_function=embedding_func # 告诉数据库：用这个中文模型 # type: ignore
 )
 
 # 把切好的文本塞进去。注意：Chroma 会自动在后台调用本地模型，把文字变成向量
