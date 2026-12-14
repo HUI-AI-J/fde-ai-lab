@@ -1,14 +1,17 @@
-from fastapi import FastAPI
-from pydantic import BaseModel
 import os
+# 这两行必须在最前面，强制断网
+os.environ["HF_HUB_OFFLINE"] = "1"
+os.environ["TRANSFORMERS_OFFLINE"] = "1"
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
 import chromadb
-from pypdf import PdfReader
+import fitz
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from chromadb.utils.embedding_functions import SentenceTransformerEmbeddingFunction
 from dotenv import load_dotenv
 from openai import OpenAI
-import fitz  # 这就是 PyMuPDF
-
 
 load_dotenv()
 
@@ -20,48 +23,55 @@ client_llm = OpenAI(
 
 app = FastAPI(title="星辰科技 RAG 智能客服 - 企业版")
 
+# 2. 解决前端跨域问题
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"], 
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 # ================= 核心初始化 =================
 print("⏳ 正在初始化系统，请稍候...")
 
-# 【武器一：持久化存储】不要把数据放内存了，存到硬盘上的 chroma_db 文件夹里！
+# 持久化存储
 chroma_client = chromadb.PersistentClient(path="./chroma_db")
 
-# 中文向量模型
-embedding_func = SentenceTransformerEmbeddingFunction(model_name="BAAI/bge-small-zh-v1.5")
+# 👇 【关键修复】这里是你漏掉的模型初始化，并且加了强制本地加载参数 👇
+embedding_func = SentenceTransformerEmbeddingFunction(
+    model_name="BAAI/bge-small-zh-v1.5",
+    local_files_only=True 
+)
+# 👆 ======================================================== 👆
 
-# 获取或创建集合（相当于数据库里的表）
+# 获取或创建集合
 collection = chroma_client.get_or_create_collection(
     name="company_policy", 
     embedding_function=embedding_func
 )
 
-# 检查数据库是不是空的（如果已经存过数据了，就不重复读了）
+# 检查数据库是不是空的
 if collection.count() == 0:
     print("📂 数据库为空，开始读取 PDF 并建立知识库...")
     
-    # 【武器二：读取 PDF】
     document_text = ""
-    # 打开 PDF
     doc = fitz.open("data/DTCT德塔森特样本册2025.10.pdf")
     
-    # 遍历每一页，提取文字
     for page in doc:
         document_text += page.get_text() + "\n"
-            # ==========================================
-    # 新增这三行：看看重型武器到底挖出了什么字
+        
+    doc.close()
+    
     print("----- 提取出的前300字 -----")
     print(document_text[:300])
     print("---------------------------")
-    # ==========================================
-    # 关掉文件
-    doc.close()
-    # 切分文本
+
     text_splitter = RecursiveCharacterTextSplitter(
         chunk_size=150, chunk_overlap=30, separators=["\n\n", "\n", "。", "！", "？", " ", ""]
     )
     chunks = text_splitter.split_text(document_text)
     
-    # 存入数据库（持久化）
     collection.add(documents=chunks, ids=[str(i) for i in range(len(chunks))])
     print(f"✅ 解析并入库完成！共存入 {len(chunks)} 个文本块。")
 else:
@@ -73,13 +83,11 @@ class QuestionRequest(BaseModel):
 
 @app.post("/ask")
 def ask_rag(request: QuestionRequest):
-    # 1. 检索
     results = collection.query(query_texts=[request.question], n_results=2)
     context = "\n".join(results['documents'][0])
 
-    # 2. 生成
     prompt = f"""
-    你是一个严谨的行政助手。请严格根据以下【参考资料】回答问题。
+    你是一个严谨的助手。请严格根据以下【参考资料】回答问题。
     如果资料里没有，直接回答“资料中未提及”，绝对不许编造。
     
     【参考资料】：
