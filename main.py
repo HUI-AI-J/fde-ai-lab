@@ -137,7 +137,7 @@ def ask_rag(request: QuestionRequest):
     conn.commit()
     conn.close()
 
-    return {"answer": answer}
+    return {"answer": answer, "context": context}
 
 
 @app.get("/documents")

@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "question": "德塔森特的核心产品体系是什么？",
+    "expected_keywords": ["两硬件", "两平台", "六服务"],
+    "should_answer": true,
+    "category": "核心业务"
+  },
+  {
+    "id": 2,
+    "question": "德塔森特获得过哪些国家级奖项或资质？",
+    "expected_keywords": ["绿色节能", "专精特新"],
+    "should_answer": true,
+    "category": "荣誉资质"
+  },
+  {
+    "id": 3,
+    "question": "德塔森特的解决方案覆盖哪些领域？",
+    "expected_keywords": ["运维", "算力", "信创", "网络安全"],
+    "should_answer": true,
+    "category": "解决方案"
+  },
+  {
+    "id": 4,
+    "question": "德塔森特的核心技术方向包括哪些？",
+    "expected_keywords": ["数据中心", "IT设备"],
+    "should_answer": true,
+    "category": "技术能力"
+  },
+  {
+    "id": 5,
+    "question": "德塔森特公司的全称是什么？",
+    "expected_keywords": ["德塔森特"],
+    "should_answer": true,
+    "category": "公司信息"
+  },
+  {
+    "id": 6,
+    "question": "公司有没有员工食堂？",
+    "expected_keywords": [],
+    "should_answer": false,
+    "category": "无答案"
+  },
+  {
+    "id": 7,
+    "question": "公司的股票代码是多少？",
+    "expected_keywords": [],
+    "should_answer": false,
+    "category": "无答案"
+  },
+  {
+    "id": 8,
+    "question": "公司董事长是哪一年出生的？",
+    "expected_keywords": [],
+    "should_answer": false,
+    "category": "无答案"
+  },
+  {
+    "id": 9,
+    "question": "德塔森特2025年的营业收入是多少？",
+    "expected_keywords": [],
+    "should_answer": false,
+    "category": "无答案"
+  },
+  {
+    "id": 10,
+    "question": "明天会下雨吗？",
+    "expected_keywords": [],
+    "should_answer": false,
+    "category": "无答案"
+  }
+]
