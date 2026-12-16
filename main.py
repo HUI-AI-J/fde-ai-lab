@@ -102,14 +102,19 @@ def ask_rag(request: QuestionRequest):
     # 5.1 检索
     results = collection.query(
         query_texts=[request.question],
-        n_results=2
+        n_results=10
     )
     context = "\n".join(results["documents"][0])
 
     # 5.2 增强 Prompt
     prompt = f"""
-    你是一个严谨的助手。请严格根据以下【参考资料】回答问题。
-    如果资料里没有，直接回答“资料中未提及”，绝对不许编造。
+    你是企业知识库助手。请严格根据以下【参考资料】回答问题。
+    要求：
+    1. 尽量使用参考资料中的具体产品、数字、行业、资质等信息；
+    2. 用 1、2、3 分点回答，条理清晰；
+    3. 如果参考资料只能回答一部分，请说明哪些部分资料未提及；
+    4. 不要编造参考资料中没有的内容；
+    5. 如果完全没有相关信息，直接回答“资料中未提及”。
 
     【参考资料】：
     {context}

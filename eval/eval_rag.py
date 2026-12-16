@@ -69,16 +69,16 @@ def evaluate_one(item):
         context_hit = contains_any(context, keywords)
 
         if should_answer:
-            if refused:
+            if answer_hit:
+                result["status"] = "pass"
+                result["reason"] = "回答命中预期关键词"
+            elif refused:
                 if context_hit:
                     result["status"] = "generation_fail"
                     result["reason"] = "检索到了关键词，但大模型回答成“未提及”"
                 else:
                     result["status"] = "retrieval_fail"
                     result["reason"] = "检索上下文没有命中关键词，模型拒答"
-            elif answer_hit:
-                result["status"] = "pass"
-                result["reason"] = "回答命中预期关键词"
             else:
                 result["status"] = "answer_incorrect"
                 result["reason"] = "模型有回答，但没有命中预期关键词"
@@ -91,11 +91,12 @@ def evaluate_one(item):
                 result["reason"] = "无答案问题，但模型没有拒答，可能产生幻觉"
 
     except Exception as e:
+        import traceback
+        traceback.print_exc()
         result["status"] = "error"
-        result["reason"] = str(e)
+        result["reason"] = repr(e)
 
     return result
-
 
 def main():
     with open(QUESTIONS_PATH, "r", encoding="utf-8") as f:
