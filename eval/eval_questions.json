@@ -68,5 +68,88 @@
     "expected_keywords": [],
     "should_answer": false,
     "category": "无答案"
+  },  {
+    "id": 11,
+    "question": "德塔森特的产品与服务覆盖了多少个国家和地区？",
+    "expected_keywords": ["30"],
+    "should_answer": true,
+    "category": "业务覆盖"
+  },
+  {
+    "id": 12,
+    "question": "德塔森特的产品与服务覆盖了多少个重点行业场景？",
+    "expected_keywords": ["20"],
+    "should_answer": true,
+    "category": "行业覆盖"
+  },
+  {
+    "id": 13,
+    "question": "德塔森特累计获得了多少项专利？",
+    "expected_keywords": ["300"],
+    "should_answer": true,
+    "category": "研发实力"
+  },
+  {
+    "id": 14,
+    "question": "德塔森特在研发上的投入大概是年销售额的多少？",
+    "expected_keywords": ["10%"],
+    "should_answer": true,
+    "category": "研发投入"
+  },
+  {
+    "id": 15,
+    "question": "德塔森特设立了哪些科研工作站或研发平台？",
+    "expected_keywords": ["院士工作站", "博士后科研工作站"],
+    "should_answer": true,
+    "category": "研发平台"
+  },
+  {
+    "id": 16,
+    "question": "德塔森特在数据中心AI智能管控、机房数字孪生和智能化云运维方面取得了什么成果？",
+    "expected_keywords": ["关键技术", "突破"],
+    "should_answer": true,
+    "category": "技术能力"
+  },
+  {
+    "id": 17,
+    "question": "德塔森特的产品与服务覆盖了哪些具体重点行业？",
+    "expected_keywords": ["金融", "能源", "医疗"],
+    "should_answer": true,
+    "category": "行业覆盖"
+  },
+  {
+    "id": 18,
+    "question": "德塔森特是否提供网络安全服务？",
+    "expected_keywords": ["网络安全"],
+    "should_answer": true,
+    "category": "解决方案"
+  },
+  {
+    "id": 19,
+    "question": "德塔森特的信创适配服务包括哪些方面？",
+    "expected_keywords": ["硬件适配", "软件适配"],
+    "should_answer": true,
+    "category": "解决方案"
+  },
+  {
+    "id": 20,
+    "question": "公司员工总数是多少？",
+    "expected_keywords": [],
+    "should_answer": false,
+    "category": "无答案"
+  },
+  {
+    "id": 21,
+    "question": "德塔森特的首席执行官是谁？",
+    "expected_keywords": [],
+    "should_answer": false,
+    "category": "无答案"
+  },
+  {
+    "id": 22,
+    "question": "德塔森特成立于哪一年？",
+    "expected_keywords": [],
+    "should_answer": false,
+    "category": "无答案"
   }
 ]
