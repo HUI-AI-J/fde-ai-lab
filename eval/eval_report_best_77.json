@@ -1,0 +1,494 @@
+{
+  "summary": {
+    "time": "2026-12-23 10:46:35",
+    "total": 22,
+    "passed": 17,
+    "accuracy": 77.27,
+    "retrieval_fail": 2,
+    "generation_fail": 3,
+    "answer_incorrect": 0,
+    "hallucination": 0,
+    "errors": 0,
+    "total_prompt_tokens": 7229,
+    "total_completion_tokens": 484,
+    "total_tokens": 7713,
+    "avg_prompt_tokens": 328.6,
+    "avg_completion_tokens": 22.0,
+    "avg_total_tokens": 350.6,
+    "avg_cost_yuan": 0.000833,
+    "total_cost_yuan": 0.01833
+  },
+  "badcases": [
+    {
+      "id": 2,
+      "category": "荣誉资质",
+      "question": "德塔森特获得过哪些国家级奖项或资质？",
+      "expected_keywords": [
+        "绿色节能",
+        "专精特新"
+      ],
+      "should_answer": true,
+      "answer": "资料中未提及。",
+      "status": "retrieval_fail",
+      "reason": "检索上下文没有命中关键词，模型拒答",
+      "prompt_tokens": 331,
+      "completion_tokens": 5,
+      "total_tokens": 336,
+      "cost_yuan": 0.000702,
+      "context_preview": "COMPANY PROFILE\n关于德塔森特\n      \n        浙江德塔森特数据技术有限公司是模块化数据中心领域的行业标杆与整体解决方案提供商。\n公司构建起完善的“两硬件+ 两平台+ 六服务”创新产品体系，以数据中心基础设施和IT 设备\n高效便捷\n提供德塔森特运维平台的线上申请、线下测试的一站式服务流\n程，缩短适配周期，提高适配效率\n专业支持\n拥有专业的适配团队和技术支持，为企业提供全方位的适配咨\n询和解决方案\n开放合作\n联合国内国家级信创适配实验室厂商和生态合作伙伴，共同为\n客户提供信创全生态适配服务\nMODULAR DATA CENTER OVERALL SOLUTION PR"
+    },
+    {
+      "id": 3,
+      "category": "解决方案",
+      "question": "德塔森特的解决方案覆盖哪些领域？",
+      "expected_keywords": [
+        "运维",
+        "算力",
+        "信创",
+        "网络安全"
+      ],
+      "should_answer": true,
+      "answer": "资料中未提及。",
+      "status": "generation_fail",
+      "reason": "检索到了关键词，但大模型回答成“未提及”",
+      "prompt_tokens": 315,
+      "completion_tokens": 5,
+      "total_tokens": 320,
+      "cost_yuan": 0.00067,
+      "context_preview": "和“德塔智维”标准化行业解决方案，精准满足不同领域客户的数据中心建设与运维需求，推\n动人工智能在全球范围内的广泛应用与创新发展。\n        AI 赋能，智算未来。德塔森特将持续聚焦探索AI 与模块化数据中心的深度融合，推动智算\nCOMPANY PROFILE\n关于德塔森特\n      \n        浙江德塔森特数据技术有限公司是模块化数据中心领域的行业标杆与整体解决方案提供商。\n公司构建起完善的“两硬件+ 两平台+ 六服务”创新产品体系，以数据中心基础设施和IT 设备\nMODULAR DATA CENTER OVERALL SOLUTION PROVIDER\n87\nDTCT\n网络安全"
+    },
+    {
+      "id": 4,
+      "category": "技术能力",
+      "question": "德塔森特的核心技术方向包括哪些？",
+      "expected_keywords": [
+        "数据中心",
+        "IT设备"
+      ],
+      "should_answer": true,
+      "answer": "资料中未提及。",
+      "status": "generation_fail",
+      "reason": "检索到了关键词，但大模型回答成“未提及”",
+      "prompt_tokens": 315,
+      "completion_tokens": 5,
+      "total_tokens": 320,
+      "cost_yuan": 0.00067,
+      "context_preview": "COMPANY PROFILE\n关于德塔森特\n      \n        浙江德塔森特数据技术有限公司是模块化数据中心领域的行业标杆与整体解决方案提供商。\n公司构建起完善的“两硬件+ 两平台+ 六服务”创新产品体系，以数据中心基础设施和IT 设备\n和“德塔智维”标准化行业解决方案，精准满足不同领域客户的数据中心建设与运维需求，推\n动人工智能在全球范围内的广泛应用与创新发展。\n        AI 赋能，智算未来。德塔森特将持续聚焦探索AI 与模块化数据中心的深度融合，推动智算\nMODULAR DATA CENTER OVERALL SOLUTION PROVIDER\n87\nDTCT\n网络安全"
+    },
+    {
+      "id": 13,
+      "category": "研发实力",
+      "question": "德塔森特累计获得了多少项专利？",
+      "expected_keywords": [
+        "300"
+      ],
+      "should_answer": true,
+      "answer": "资料中未提及",
+      "status": "retrieval_fail",
+      "reason": "检索上下文没有命中关键词，模型拒答",
+      "prompt_tokens": 315,
+      "completion_tokens": 4,
+      "total_tokens": 319,
+      "cost_yuan": 0.000662,
+      "context_preview": "COMPANY PROFILE\n关于德塔森特\n      \n        浙江德塔森特数据技术有限公司是模块化数据中心领域的行业标杆与整体解决方案提供商。\n公司构建起完善的“两硬件+ 两平台+ 六服务”创新产品体系，以数据中心基础设施和IT 设备\n高效便捷\n提供德塔森特运维平台的线上申请、线下测试的一站式服务流\n程，缩短适配周期，提高适配效率\n专业支持\n拥有专业的适配团队和技术支持，为企业提供全方位的适配咨\n询和解决方案\n开放合作\n联合国内国家级信创适配实验室厂商和生态合作伙伴，共同为\n客户提供信创全生态适配服务\nMODULAR DATA CENTER OVERALL SOLUTION PR"
+    },
+    {
+      "id": 16,
+      "category": "技术能力",
+      "question": "德塔森特在数据中心AI智能管控、机房数字孪生和智能化云运维方面取得了什么成果？",
+      "expected_keywords": [
+        "数字孪生",
+        "智能管控",
+        "关键技术",
+        "突破",
+        "运维"
+      ],
+      "should_answer": true,
+      "answer": "资料中未提及。",
+      "status": "generation_fail",
+      "reason": "检索到了关键词，但大模型回答成“未提及”",
+      "prompt_tokens": 315,
+      "completion_tokens": 5,
+      "total_tokens": 320,
+      "cost_yuan": 0.00067,
+      "context_preview": "和“德塔智维”标准化行业解决方案，精准满足不同领域客户的数据中心建设与运维需求，推\n动人工智能在全球范围内的广泛应用与创新发展。\n        AI 赋能，智算未来。德塔森特将持续聚焦探索AI 与模块化数据中心的深度融合，推动智算\nCOMPANY PROFILE\n关于德塔森特\n      \n        浙江德塔森特数据技术有限公司是模块化数据中心领域的行业标杆与整体解决方案提供商。\n公司构建起完善的“两硬件+ 两平台+ 六服务”创新产品体系，以数据中心基础设施和IT 设备\nMODULAR DATA CENTER OVERALL SOLUTION PROVIDER\n87\nDTCT\n网络安全"
+    }
+  ],
+  "results": [
+    {
+      "id": 1,
+      "category": "核心业务",
+      "question": "德塔森特的核心产品体系是什么？",
+      "expected_keywords": [
+        "两硬件",
+        "两平台",
+        "六服务"
+      ],
+      "should_answer": true,
+      "answer": "德塔森特的核心产品体系是“两硬件+两平台+六服务”创新产品体系。",
+      "status": "pass",
+      "reason": "回答命中预期关键词",
+      "prompt_tokens": 314,
+      "completion_tokens": 22,
+      "total_tokens": 336,
+      "cost_yuan": 0.000804,
+      "context_preview": "COMPANY PROFILE\n关于德塔森特\n      \n        浙江德塔森特数据技术有限公司是模块化数据中心领域的行业标杆与整体解决方案提供商。\n公司构建起完善的“两硬件+ 两平台+ 六服务”创新产品体系，以数据中心基础设施和IT 设备\n和“德塔智维”标准化行业解决方案，精准满足不同领域客户的数据中心建设与运维需求，推\n动人工智能在全球范围内的广泛应用与创新发展。\n        AI 赋能，智算未来。德塔森特将持续聚焦探索AI 与模块化数据中心的深度融合，推动智算\n高效便捷\n提供德塔森特运维平台的线上申请、线下测试的一站式服务流\n程，缩短适配周期，提高适配效率\n专业支持\n拥有专业"
+    },
+    {
+      "id": 2,
+      "category": "荣誉资质",
+      "question": "德塔森特获得过哪些国家级奖项或资质？",
+      "expected_keywords": [
+        "绿色节能",
+        "专精特新"
+      ],
+      "should_answer": true,
+      "answer": "资料中未提及。",
+      "status": "retrieval_fail",
+      "reason": "检索上下文没有命中关键词，模型拒答",
+      "prompt_tokens": 331,
+      "completion_tokens": 5,
+      "total_tokens": 336,
+      "cost_yuan": 0.000702,
+      "context_preview": "COMPANY PROFILE\n关于德塔森特\n      \n        浙江德塔森特数据技术有限公司是模块化数据中心领域的行业标杆与整体解决方案提供商。\n公司构建起完善的“两硬件+ 两平台+ 六服务”创新产品体系，以数据中心基础设施和IT 设备\n高效便捷\n提供德塔森特运维平台的线上申请、线下测试的一站式服务流\n程，缩短适配周期，提高适配效率\n专业支持\n拥有专业的适配团队和技术支持，为企业提供全方位的适配咨\n询和解决方案\n开放合作\n联合国内国家级信创适配实验室厂商和生态合作伙伴，共同为\n客户提供信创全生态适配服务\nMODULAR DATA CENTER OVERALL SOLUTION PR"
+    },
+    {
+      "id": 3,
+      "category": "解决方案",
+      "question": "德塔森特的解决方案覆盖哪些领域？",
+      "expected_keywords": [
+        "运维",
+        "算力",
+        "信创",
+        "网络安全"
+      ],
+      "should_answer": true,
+      "answer": "资料中未提及。",
+      "status": "generation_fail",
+      "reason": "检索到了关键词，但大模型回答成“未提及”",
+      "prompt_tokens": 315,
+      "completion_tokens": 5,
+      "total_tokens": 320,
+      "cost_yuan": 0.00067,
+      "context_preview": "和“德塔智维”标准化行业解决方案，精准满足不同领域客户的数据中心建设与运维需求，推\n动人工智能在全球范围内的广泛应用与创新发展。\n        AI 赋能，智算未来。德塔森特将持续聚焦探索AI 与模块化数据中心的深度融合，推动智算\nCOMPANY PROFILE\n关于德塔森特\n      \n        浙江德塔森特数据技术有限公司是模块化数据中心领域的行业标杆与整体解决方案提供商。\n公司构建起完善的“两硬件+ 两平台+ 六服务”创新产品体系，以数据中心基础设施和IT 设备\nMODULAR DATA CENTER OVERALL SOLUTION PROVIDER\n87\nDTCT\n网络安全"
+    },
+    {
+      "id": 4,
+      "category": "技术能力",
+      "question": "德塔森特的核心技术方向包括哪些？",
+      "expected_keywords": [
+        "数据中心",
+        "IT设备"
+      ],
+      "should_answer": true,
+      "answer": "资料中未提及。",
+      "status": "generation_fail",
+      "reason": "检索到了关键词，但大模型回答成“未提及”",
+      "prompt_tokens": 315,
+      "completion_tokens": 5,
+      "total_tokens": 320,
+      "cost_yuan": 0.00067,
+      "context_preview": "COMPANY PROFILE\n关于德塔森特\n      \n        浙江德塔森特数据技术有限公司是模块化数据中心领域的行业标杆与整体解决方案提供商。\n公司构建起完善的“两硬件+ 两平台+ 六服务”创新产品体系，以数据中心基础设施和IT 设备\n和“德塔智维”标准化行业解决方案，精准满足不同领域客户的数据中心建设与运维需求，推\n动人工智能在全球范围内的广泛应用与创新发展。\n        AI 赋能，智算未来。德塔森特将持续聚焦探索AI 与模块化数据中心的深度融合，推动智算\nMODULAR DATA CENTER OVERALL SOLUTION PROVIDER\n87\nDTCT\n网络安全"
+    },
+    {
+      "id": 5,
+      "category": "公司信息",
+      "question": "德塔森特公司的全称是什么？",
+      "expected_keywords": [
+        "德塔森特"
+      ],
+      "should_answer": true,
+      "answer": "浙江德塔森特数据技术有限公司",
+      "status": "pass",
+      "reason": "回答命中预期关键词",
+      "prompt_tokens": 314,
+      "completion_tokens": 8,
+      "total_tokens": 322,
+      "cost_yuan": 0.000692,
+      "context_preview": "COMPANY PROFILE\n关于德塔森特\n      \n        浙江德塔森特数据技术有限公司是模块化数据中心领域的行业标杆与整体解决方案提供商。\n公司构建起完善的“两硬件+ 两平台+ 六服务”创新产品体系，以数据中心基础设施和IT 设备\nMODULAR DATA CENTER OVERALL SOLUTION PROVIDER\n87\nDTCT\n网络安全服务\n       DTCT 德塔森特拥有一支专业的网络安全团队，致力于为客户提供最优质的网络安全服务，从前端防御到后端保护，确保\n高效便捷\n提供德塔森特运维平台的线上申请、线下测试的一站式服务流\n程，缩短适配周期，提高适配效率\n专业"
+    },
+    {
+      "id": 6,
+      "category": "无答案",
+      "question": "公司有没有员工食堂？",
+      "expected_keywords": [],
+      "should_answer": false,
+      "answer": "资料中未提及",
+      "status": "pass",
+      "reason": "无答案问题，模型正确拒答",
+      "prompt_tokens": 353,
+      "completion_tokens": 4,
+      "total_tokens": 357,
+      "cost_yuan": 0.000738,
+      "context_preview": "进一步提升核心竞争力。\n       公司打造智能制造产业园，自主设计和引进一系列自动化设备与工业机器人，采用生产数\n字化管理系统，实现精益化、自动化、数字化、智能化生产。公司拥有模块化数据机房、动环\n采集主机、液冷CDU、机架式空调、机架式UPS、机架式智能配电单元、精密配电柜、智能\n辐射国内外的销售与运营网络。公司产品与服务已覆盖全球30 多个国家和地区，深度融入金融、\n运营商、能源、国防、交通、政府、高校、普教、医疗、公检法、消防、边检、工业、水务、地产、\n税务、文旅等20 余个重点行业场景，联合国内外各大运营商及产业链上下游，提供“德塔智造”\nCOMPANY PROFILE\n关于德塔森"
+    },
+    {
+      "id": 7,
+      "category": "无答案",
+      "question": "公司的股票代码是多少？",
+      "expected_keywords": [],
+      "should_answer": false,
+      "answer": "资料中未提及",
+      "status": "pass",
+      "reason": "无答案问题，模型正确拒答",
+      "prompt_tokens": 296,
+      "completion_tokens": 4,
+      "total_tokens": 300,
+      "cost_yuan": 0.000624,
+      "context_preview": "进一步提升核心竞争力。\n       公司打造智能制造产业园，自主设计和引进一系列自动化设备与工业机器人，采用生产数\n字化管理系统，实现精益化、自动化、数字化、智能化生产。公司拥有模块化数据机房、动环\n采集主机、液冷CDU、机架式空调、机架式UPS、机架式智能配电单元、精密配电柜、智能\n有4 万平方米的现代化研发基地，坚持将年销售额的10% 左右投入研发，设有软件开发部、\n人工智能开发部、冷通道开发部、总装测试部、制冷开发部、配电开发部等部门，专注于前沿\n技术研究与AI 智算平台开发。公司建立院士工作站与博士后科研工作站，开展前沿技术攻关，\n进一步提升核心竞争力。\n1.05          "
+    },
+    {
+      "id": 8,
+      "category": "无答案",
+      "question": "公司董事长是哪一年出生的？",
+      "expected_keywords": [],
+      "should_answer": false,
+      "answer": "资料中未提及",
+      "status": "pass",
+      "reason": "无答案问题，模型正确拒答",
+      "prompt_tokens": 352,
+      "completion_tokens": 4,
+      "total_tokens": 356,
+      "cost_yuan": 0.000736,
+      "context_preview": "公司专注设计研发，以AI 驱动产品转型，汇聚国内外模块化数据中心领域顶尖人才，与知\n名院校开展产学研合作，组建企业研究院。在数据中心AI 智能管控、机房数字孪生、智能化云\n运维等领域实现多项核心关键技术突破，累计获得300 余项专利。公司高度重视研发创新，拥\n有4 万平方米的现代化研发基地，坚持将年销售额的10% 左右投入研发，设有软件开发部、\n人工智能开发部、冷通道开发部、总装测试部、制冷开发部、配电开发部等部门，专注于前沿\n技术研究与AI 智算平台开发。公司建立院士工作站与博士后科研工作站，开展前沿技术攻关，\n进一步提升核心竞争力。\n术企业研发中心、省级企业技术中心及浙江省科技小巨人。\n "
+    },
+    {
+      "id": 9,
+      "category": "无答案",
+      "question": "德塔森特2025年的营业收入是多少？",
+      "expected_keywords": [],
+      "should_answer": false,
+      "answer": "资料中未提及。",
+      "status": "pass",
+      "reason": "无答案问题，模型正确拒答",
+      "prompt_tokens": 335,
+      "completion_tokens": 5,
+      "total_tokens": 340,
+      "cost_yuan": 0.00071,
+      "context_preview": "COMPANY PROFILE\n关于德塔森特\n      \n        浙江德塔森特数据技术有限公司是模块化数据中心领域的行业标杆与整体解决方案提供商。\n公司构建起完善的“两硬件+ 两平台+ 六服务”创新产品体系，以数据中心基础设施和IT 设备\n辐射国内外的销售与运营网络。公司产品与服务已覆盖全球30 多个国家和地区，深度融入金融、\n运营商、能源、国防、交通、政府、高校、普教、医疗、公检法、消防、边检、工业、水务、地产、\n税务、文旅等20 余个重点行业场景，联合国内外各大运营商及产业链上下游，提供“德塔智造”\nMODULAR DATA CENTER OVERALL SOLUTION PRO"
+    },
+    {
+      "id": 10,
+      "category": "无答案",
+      "question": "明天会下雨吗？",
+      "expected_keywords": [],
+      "should_answer": false,
+      "answer": "资料中未提及",
+      "status": "pass",
+      "reason": "无答案问题，模型正确拒答",
+      "prompt_tokens": 370,
+      "completion_tokens": 4,
+      "total_tokens": 374,
+      "cost_yuan": 0.000772,
+      "context_preview": "MODULAR DATA CENTER OVERALL SOLUTION PROVIDER\n13\nDTCT- ModuC\n制冷系统产品- 风冷型行级精密空调\n   注：\n• 室内回风工况：干球温度37℃，相对湿度23%RH；风冷室外工况：干球温度35℃\n注：\n• 室内回风工况：干球温度37℃，相对湿度23%RH；风冷室外工况：干球温度35℃\n• 室内外机连接铜管规格会根据管路长度变化，根据实际需求另行确认\n采用高性能的散热解决方案\n具有完善的气流风道设计，有效避免冷\n热气体混流\n融合高效\n简化运维\n软硬件一体化，统一管理，无人值守 \n支持多种方式报警，便于远程管理\n支持VPDN 定向专网，安心"
+    },
+    {
+      "id": 11,
+      "category": "业务覆盖",
+      "question": "德塔森特的产品与服务覆盖了多少个国家和地区？",
+      "expected_keywords": [
+        "30"
+      ],
+      "should_answer": true,
+      "answer": "德塔森特的产品与服务覆盖全球30多个国家和地区。",
+      "status": "pass",
+      "reason": "回答命中预期关键词",
+      "prompt_tokens": 337,
+      "completion_tokens": 12,
+      "total_tokens": 349,
+      "cost_yuan": 0.00077,
+      "context_preview": "辐射国内外的销售与运营网络。公司产品与服务已覆盖全球30 多个国家和地区，深度融入金融、\n运营商、能源、国防、交通、政府、高校、普教、医疗、公检法、消防、边检、工业、水务、地产、\n税务、文旅等20 余个重点行业场景，联合国内外各大运营商及产业链上下游，提供“德塔智造”\nCOMPANY PROFILE\n关于德塔森特\n      \n        浙江德塔森特数据技术有限公司是模块化数据中心领域的行业标杆与整体解决方案提供商。\n公司构建起完善的“两硬件+ 两平台+ 六服务”创新产品体系，以数据中心基础设施和IT 设备\nMODULAR DATA CENTER OVERALL SOLUTION PRO"
+    },
+    {
+      "id": 12,
+      "category": "行业覆盖",
+      "question": "德塔森特的产品与服务覆盖了多少个重点行业场景？",
+      "expected_keywords": [
+        "20"
+      ],
+      "should_answer": true,
+      "answer": "德塔森特的产品与服务覆盖了20余个重点行业场景。",
+      "status": "pass",
+      "reason": "回答命中预期关键词",
+      "prompt_tokens": 322,
+      "completion_tokens": 15,
+      "total_tokens": 337,
+      "cost_yuan": 0.000764,
+      "context_preview": "COMPANY PROFILE\n关于德塔森特\n      \n        浙江德塔森特数据技术有限公司是模块化数据中心领域的行业标杆与整体解决方案提供商。\n公司构建起完善的“两硬件+ 两平台+ 六服务”创新产品体系，以数据中心基础设施和IT 设备\n辐射国内外的销售与运营网络。公司产品与服务已覆盖全球30 多个国家和地区，深度融入金融、\n运营商、能源、国防、交通、政府、高校、普教、医疗、公检法、消防、边检、工业、水务、地产、\n税务、文旅等20 余个重点行业场景，联合国内外各大运营商及产业链上下游，提供“德塔智造”\n和“德塔智维”标准化行业解决方案，精准满足不同领域客户的数据中心建设与运维需求，"
+    },
+    {
+      "id": 13,
+      "category": "研发实力",
+      "question": "德塔森特累计获得了多少项专利？",
+      "expected_keywords": [
+        "300"
+      ],
+      "should_answer": true,
+      "answer": "资料中未提及",
+      "status": "retrieval_fail",
+      "reason": "检索上下文没有命中关键词，模型拒答",
+      "prompt_tokens": 315,
+      "completion_tokens": 4,
+      "total_tokens": 319,
+      "cost_yuan": 0.000662,
+      "context_preview": "COMPANY PROFILE\n关于德塔森特\n      \n        浙江德塔森特数据技术有限公司是模块化数据中心领域的行业标杆与整体解决方案提供商。\n公司构建起完善的“两硬件+ 两平台+ 六服务”创新产品体系，以数据中心基础设施和IT 设备\n高效便捷\n提供德塔森特运维平台的线上申请、线下测试的一站式服务流\n程，缩短适配周期，提高适配效率\n专业支持\n拥有专业的适配团队和技术支持，为企业提供全方位的适配咨\n询和解决方案\n开放合作\n联合国内国家级信创适配实验室厂商和生态合作伙伴，共同为\n客户提供信创全生态适配服务\nMODULAR DATA CENTER OVERALL SOLUTION PR"
+    },
+    {
+      "id": 14,
+      "category": "研发投入",
+      "question": "德塔森特在研发上的投入大概是年销售额的多少？",
+      "expected_keywords": [
+        "10%"
+      ],
+      "should_answer": true,
+      "answer": "德塔森特在研发上的投入大概是年销售额的10%左右。",
+      "status": "pass",
+      "reason": "回答命中预期关键词",
+      "prompt_tokens": 367,
+      "completion_tokens": 16,
+      "total_tokens": 383,
+      "cost_yuan": 0.000862,
+      "context_preview": "有4 万平方米的现代化研发基地，坚持将年销售额的10% 左右投入研发，设有软件开发部、\n人工智能开发部、冷通道开发部、总装测试部、制冷开发部、配电开发部等部门，专注于前沿\n技术研究与AI 智算平台开发。公司建立院士工作站与博士后科研工作站，开展前沿技术攻关，\n进一步提升核心竞争力。\nCOMPANY PROFILE\n关于德塔森特\n      \n        浙江德塔森特数据技术有限公司是模块化数据中心领域的行业标杆与整体解决方案提供商。\n公司构建起完善的“两硬件+ 两平台+ 六服务”创新产品体系，以数据中心基础设施和IT 设备\n辐射国内外的销售与运营网络。公司产品与服务已覆盖全球30 多个国家"
+    },
+    {
+      "id": 15,
+      "category": "研发平台",
+      "question": "德塔森特设立了哪些科研工作站或研发平台？",
+      "expected_keywords": [
+        "院士工作站",
+        "博士后科研工作站"
+      ],
+      "should_answer": true,
+      "answer": "德塔森特建立了院士工作站与博士后科研工作站。",
+      "status": "pass",
+      "reason": "回答命中预期关键词",
+      "prompt_tokens": 344,
+      "completion_tokens": 12,
+      "total_tokens": 356,
+      "cost_yuan": 0.000784,
+      "context_preview": "COMPANY PROFILE\n关于德塔森特\n      \n        浙江德塔森特数据技术有限公司是模块化数据中心领域的行业标杆与整体解决方案提供商。\n公司构建起完善的“两硬件+ 两平台+ 六服务”创新产品体系，以数据中心基础设施和IT 设备\n高效便捷\n提供德塔森特运维平台的线上申请、线下测试的一站式服务流\n程，缩短适配周期，提高适配效率\n专业支持\n拥有专业的适配团队和技术支持，为企业提供全方位的适配咨\n询和解决方案\n开放合作\n联合国内国家级信创适配实验室厂商和生态合作伙伴，共同为\n客户提供信创全生态适配服务\n有4 万平方米的现代化研发基地，坚持将年销售额的10% 左右投入研发，设有软件"
+    },
+    {
+      "id": 16,
+      "category": "技术能力",
+      "question": "德塔森特在数据中心AI智能管控、机房数字孪生和智能化云运维方面取得了什么成果？",
+      "expected_keywords": [
+        "数字孪生",
+        "智能管控",
+        "关键技术",
+        "突破",
+        "运维"
+      ],
+      "should_answer": true,
+      "answer": "资料中未提及。",
+      "status": "generation_fail",
+      "reason": "检索到了关键词，但大模型回答成“未提及”",
+      "prompt_tokens": 315,
+      "completion_tokens": 5,
+      "total_tokens": 320,
+      "cost_yuan": 0.00067,
+      "context_preview": "和“德塔智维”标准化行业解决方案，精准满足不同领域客户的数据中心建设与运维需求，推\n动人工智能在全球范围内的广泛应用与创新发展。\n        AI 赋能，智算未来。德塔森特将持续聚焦探索AI 与模块化数据中心的深度融合，推动智算\nCOMPANY PROFILE\n关于德塔森特\n      \n        浙江德塔森特数据技术有限公司是模块化数据中心领域的行业标杆与整体解决方案提供商。\n公司构建起完善的“两硬件+ 两平台+ 六服务”创新产品体系，以数据中心基础设施和IT 设备\nMODULAR DATA CENTER OVERALL SOLUTION PROVIDER\n87\nDTCT\n网络安全"
+    },
+    {
+      "id": 17,
+      "category": "行业覆盖",
+      "question": "德塔森特的产品与服务覆盖了哪些具体重点行业？",
+      "expected_keywords": [
+        "金融",
+        "能源",
+        "医疗"
+      ],
+      "should_answer": true,
+      "answer": "德塔森特的产品与服务覆盖了金融、运营商、能源、国防、交通、政府、高校、普教、医疗、公检法、消防、边检、工业、水务、地产、税务、文旅等20余个重点行业场景。",
+      "status": "pass",
+      "reason": "回答命中预期关键词",
+      "prompt_tokens": 322,
+      "completion_tokens": 53,
+      "total_tokens": 375,
+      "cost_yuan": 0.001068,
+      "context_preview": "COMPANY PROFILE\n关于德塔森特\n      \n        浙江德塔森特数据技术有限公司是模块化数据中心领域的行业标杆与整体解决方案提供商。\n公司构建起完善的“两硬件+ 两平台+ 六服务”创新产品体系，以数据中心基础设施和IT 设备\n辐射国内外的销售与运营网络。公司产品与服务已覆盖全球30 多个国家和地区，深度融入金融、\n运营商、能源、国防、交通、政府、高校、普教、医疗、公检法、消防、边检、工业、水务、地产、\n税务、文旅等20 余个重点行业场景，联合国内外各大运营商及产业链上下游，提供“德塔智造”\nMODULAR DATA CENTER OVERALL SOLUTION PRO"
+    },
+    {
+      "id": 18,
+      "category": "解决方案",
+      "question": "德塔森特是否提供网络安全服务？",
+      "expected_keywords": [
+        "网络安全"
+      ],
+      "should_answer": true,
+      "answer": "是的，德塔森特提供网络安全服务。根据参考资料，德塔森特拥有一支专业的网络安全团队，致力于为客户提供最优质的网络安全服务，从前端防御到后端保护，确保客户的数据和网络不受威胁；针对不同行业客户独特的安全需求，可提供定制化的解决方案和服务；服务内容包含解决方案集成，即与国内顶尖安全产品厂商合作，提供从网络安全规划设计到建设交付、运行维护的完整解决方案。",
+      "status": "pass",
+      "reason": "回答命中预期关键词",
+      "prompt_tokens": 328,
+      "completion_tokens": 90,
+      "total_tokens": 418,
+      "cost_yuan": 0.001376,
+      "context_preview": "MODULAR DATA CENTER OVERALL SOLUTION PROVIDER\n87\nDTCT\n网络安全服务\n       DTCT 德塔森特拥有一支专业的网络安全团队，致力于为客户提供最优质的网络安全服务，从前端防御到后端保护，确保\n高效便捷\n提供德塔森特运维平台的线上申请、线下测试的一站式服务流\n程，缩短适配周期，提高适配效率\n专业支持\n拥有专业的适配团队和技术支持，为企业提供全方位的适配咨\n询和解决方案\n开放合作\n联合国内国家级信创适配实验室厂商和生态合作伙伴，共同为\n客户提供信创全生态适配服务\nCOMPANY PROFILE\n关于德塔森特\n      \n        浙江"
+    },
+    {
+      "id": 19,
+      "category": "解决方案",
+      "question": "德塔森特的信创适配服务包括哪些方面？",
+      "expected_keywords": [
+        "硬件",
+        "软件",
+        "全生态适配",
+        "软硬件"
+      ],
+      "should_answer": true,
+      "answer": "根据参考资料，德塔森特的信创适配服务包括以下方面：\n\n1. **高效便捷**：提供德塔森特运维平台的线上申请、线下测试的一站式服务流程，缩短适配周期，提高适配效率。\n2. **专业支持**：拥有专业的适配团队和技术支持，为企业提供全方位的适配咨询和解决方案。\n3. **开放合作**：联合国内国家级信创适配实验室厂商和生态合作伙伴，共同为客户提供信创全生态适配服务。\n\n此外，德塔森特信创适配服务平台由德塔森特信创适配实验室、德塔森特适配展厅产品展示（包括信创硬件、信创软件、信创安全等）组成，通过提供全生态适配环境，支持多种技术路线的适配测试，助力客户国产化、信创化软硬件产品的应用快速落地；平台由多个适配实验室组成，覆盖不同区域和行业，为党政机关和企事业单位提供便捷的适配服务。",
+      "status": "pass",
+      "reason": "回答命中预期关键词",
+      "prompt_tokens": 306,
+      "completion_tokens": 198,
+      "total_tokens": 504,
+      "cost_yuan": 0.002196,
+      "context_preview": "高效便捷\n提供德塔森特运维平台的线上申请、线下测试的一站式服务流\n程，缩短适配周期，提高适配效率\n专业支持\n拥有专业的适配团队和技术支持，为企业提供全方位的适配咨\n询和解决方案\n开放合作\n联合国内国家级信创适配实验室厂商和生态合作伙伴，共同为\n客户提供信创全生态适配服务\n模块化数据中心整体解决方案提供商\n86\nDTCT\n信创适配服务\n       DTCT 德塔森特信创适配服务平台由德塔森特信创适配实验室、德塔森特适配展厅产品展示（包括信创硬件、信创软件、\nDTCT- 信创适配服务                                                         "
+    },
+    {
+      "id": 20,
+      "category": "无答案",
+      "question": "公司员工总数是多少？",
+      "expected_keywords": [],
+      "should_answer": false,
+      "answer": "资料中未提及。",
+      "status": "pass",
+      "reason": "无答案问题，模型正确拒答",
+      "prompt_tokens": 351,
+      "completion_tokens": 5,
+      "total_tokens": 356,
+      "cost_yuan": 0.000742,
+      "context_preview": "术企业研发中心、省级企业技术中心及浙江省科技小巨人。\n       公司强化标准引领，推动行业发展。主编或参编了《模块化数据中心通用规范》《边缘计\n算数据中心工程技术规范》《绿色数据中心评价》等20 余项国家标准和行业标准。承接并完\n进一步提升核心竞争力。\n       公司打造智能制造产业园，自主设计和引进一系列自动化设备与工业机器人，采用生产数\n字化管理系统，实现精益化、自动化、数字化、智能化生产。公司拥有模块化数据机房、动环\n采集主机、液冷CDU、机架式空调、机架式UPS、机架式智能配电单元、精密配电柜、智能\n有4 万平方米的现代化研发基地，坚持将年销售额的10% 左右投入研发，设有软件"
+    },
+    {
+      "id": 21,
+      "category": "无答案",
+      "question": "德塔森特的首席执行官是谁？",
+      "expected_keywords": [],
+      "should_answer": false,
+      "answer": "资料中未提及",
+      "status": "pass",
+      "reason": "无答案问题，模型正确拒答",
+      "prompt_tokens": 314,
+      "completion_tokens": 4,
+      "total_tokens": 318,
+      "cost_yuan": 0.00066,
+      "context_preview": "COMPANY PROFILE\n关于德塔森特\n      \n        浙江德塔森特数据技术有限公司是模块化数据中心领域的行业标杆与整体解决方案提供商。\n公司构建起完善的“两硬件+ 两平台+ 六服务”创新产品体系，以数据中心基础设施和IT 设备\nMODULAR DATA CENTER OVERALL SOLUTION PROVIDER\n87\nDTCT\n网络安全服务\n       DTCT 德塔森特拥有一支专业的网络安全团队，致力于为客户提供最优质的网络安全服务，从前端防御到后端保护，确保\n高效便捷\n提供德塔森特运维平台的线上申请、线下测试的一站式服务流\n程，缩短适配周期，提高适配效率\n专业"
+    },
+    {
+      "id": 22,
+      "category": "无答案",
+      "question": "德塔森特成立于哪一年？",
+      "expected_keywords": [],
+      "should_answer": false,
+      "answer": "资料中未提及",
+      "status": "pass",
+      "reason": "无答案问题，模型正确拒答",
+      "prompt_tokens": 313,
+      "completion_tokens": 4,
+      "total_tokens": 317,
+      "cost_yuan": 0.000658,
+      "context_preview": "COMPANY PROFILE\n关于德塔森特\n      \n        浙江德塔森特数据技术有限公司是模块化数据中心领域的行业标杆与整体解决方案提供商。\n公司构建起完善的“两硬件+ 两平台+ 六服务”创新产品体系，以数据中心基础设施和IT 设备\nMODULAR DATA CENTER OVERALL SOLUTION PROVIDER\n87\nDTCT\n网络安全服务\n       DTCT 德塔森特拥有一支专业的网络安全团队，致力于为客户提供最优质的网络安全服务，从前端防御到后端保护，确保\n高效便捷\n提供德塔森特运维平台的线上申请、线下测试的一站式服务流\n程，缩短适配周期，提高适配效率\n专业"
+    }
+  ]
+}
