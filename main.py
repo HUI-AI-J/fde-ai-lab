@@ -174,9 +174,12 @@ def ask_rag(request: QuestionRequest):
     {request.question}
     """
 
+
     response = client_llm.chat.completions.create(
         model=str(os.getenv("LLM_MODEL", "deepseek-chat")),
         messages=[{"role": "user", "content": prompt}],
+        temperature=0.0,   # 知识库问答要稳定、忠实资料
+        max_tokens=800,    # 给输出留预算，防止超长/浪费
         timeout=30
     )
 
