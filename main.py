@@ -13,6 +13,12 @@ from dotenv import load_dotenv
 from openai import OpenAI
 import sqlite3
 import datetime
+import tiktoken
+
+enc = tiktoken.get_encoding("cl100k_base")
+
+def token_len(text: str) -> int:
+    return len(enc.encode(text))
 
 load_dotenv()
 
@@ -84,8 +90,9 @@ if collection.count() == 0:
     doc.close()
 
     text_splitter = RecursiveCharacterTextSplitter(
-        chunk_size=150,
-        chunk_overlap=30,
+        chunk_size=250,
+        chunk_overlap=50,
+        length_function=token_len,
         separators=["\n\n", "\n", "。", "！", "？", " ", ""]
     )
     chunks = text_splitter.split_text(document_text)
@@ -102,7 +109,7 @@ class QuestionRequest(BaseModel):
 
 @app.post("/ask")
 def ask_rag(request: QuestionRequest):
-    results = collection.query(query_texts=[request.question], n_results=4)
+    results = collection.query(query_texts=[request.question], n_results=3)
     context = "\n".join(results['documents'][0])  # type: ignore
 
     prompt = f"""
