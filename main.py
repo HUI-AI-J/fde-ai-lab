@@ -14,6 +14,7 @@ from openai import OpenAI
 import sqlite3
 import datetime
 import tiktoken
+import re
 
 enc = tiktoken.get_encoding("cl100k_base")
 
@@ -54,7 +55,7 @@ def init_db():
         )
     ''')
 
-    # 兼容你之前已经建过的旧表：缺列就自动补上
+    # 兼容旧表：缺列自动补
     for col in ["prompt_tokens", "completion_tokens", "total_tokens"]:
         try:
             cursor.execute(f"ALTER TABLE history ADD COLUMN {col} INTEGER DEFAULT 0")
@@ -89,6 +90,7 @@ if collection.count() == 0:
         document_text += page.get_text() + "\n"
     doc.close()
 
+    # 注意：这里必须是 150 字符切分，不要传 length_function
     text_splitter = RecursiveCharacterTextSplitter(
         chunk_size=150,
         chunk_overlap=30,
@@ -101,6 +103,55 @@ else:
     print(f"✅ 发现历史数据库！已加载 {collection.count()} 个文本块。")
 
 
+# ================= 混合检索：向量 + 关键词兜底 =================
+def retrieve_context(question: str, n_results: int = 4) -> str:
+    # 1. 纯向量检索
+    results = collection.query(query_texts=[question], n_results=n_results)
+    chunks = list(results["documents"][0]) if results and results.get("documents") else []
+
+    # 2. 从问题中抽取数字/英文/中文2-gram，做关键词兜底
+    clean_q = re.sub(r"[^\u4e00-\u9fa5A-Za-z0-9%]+", " ", question)
+    stop_grams = {
+        "公司", "什么", "哪些", "多少", "怎么", "如何", "是否", "包括",
+        "方面", "取得", "成果", "累计", "获得", "产品", "服务", "覆盖",
+        "德塔", "塔森", "森特"
+    }
+
+    terms = set()
+    for word in clean_q.split():
+        if re.fullmatch(r"[A-Za-z0-9%]+", word):
+            if len(word) >= 2:
+                terms.add(word)
+        else:
+            if len(word) <= 2:
+                if word not in stop_grams:
+                    terms.add(word)
+            else:
+                for i in range(len(word) - 1):
+                    g = word[i:i + 2]
+                    if g not in stop_grams:
+                        terms.add(g)
+
+    all_data = collection.get()
+    all_docs = all_data.get("documents", []) if isinstance(all_data, dict) else []
+
+    seen = set(chunks)
+    scored = []
+    for doc in all_docs:
+        if not doc or doc in seen:
+            continue
+        score = sum(1 for t in terms if t in doc)
+        if score > 0:
+            scored.append((score, doc))
+
+    scored.sort(key=lambda x: x[0], reverse=True)
+    # 最多补 2 个关键词命中的块
+    for _, doc in scored[:2]:
+        chunks.append(doc)
+
+    return "\n".join(chunks)
+
+
 # ================= 定义接口 =================
 class QuestionRequest(BaseModel):
     question: str
@@ -108,12 +159,13 @@ class QuestionRequest(BaseModel):
 
 @app.post("/ask")
 def ask_rag(request: QuestionRequest):
-    results = collection.query(query_texts=[request.question], n_results=4)
-    context = "\n".join(results['documents'][0])  # type: ignore
+    context = retrieve_context(request.question, n_results=4)
 
     prompt = f"""
-    你是一个严谨的助手。请严格根据以下【参考资料】回答问题。
-    如果资料里没有，直接回答“资料中未提及”，绝对不许编造。
+    你是严谨的企业助手。请优先且严格根据【参考资料】回答问题。
+    如果参考资料中已有相关信息，即使信息不完整，也请基于已有资料归纳回答，未涵盖部分可注明“资料未完整说明”。
+    只有当参考资料与问题完全无关时，才回答“资料中未提及”。
+    禁止编造参考资料之外的结论。
     
     【参考资料】：
     {context}
@@ -130,12 +182,10 @@ def ask_rag(request: QuestionRequest):
 
     answer = response.choices[0].message.content
 
-    # 👇 这 4 行就加在这里：拿到 response 之后，写数据库之前 👇
     usage = response.usage
     prompt_tokens = usage.prompt_tokens if usage else 0
     completion_tokens = usage.completion_tokens if usage else 0
     total_tokens = usage.total_tokens if usage else 0
-    # 👆 ================================================ 👆
 
     conn = sqlite3.connect("qa_history.db")
     cursor = conn.cursor()
