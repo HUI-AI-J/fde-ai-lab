@@ -3,7 +3,5 @@
 data/
 chroma_db/
 __pycache__/
-*.pycgit add .gitignore main.py
-git commit -m "feat: 完成前后端RAG联调，增加CORS与离线模型加载"
-git push
+*.pyc
 qa_history.db

@@ -68,7 +68,8 @@
     "expected_keywords": [],
     "should_answer": false,
     "category": "无答案"
-  },  {
+  },
+  {
     "id": 11,
     "question": "德塔森特的产品与服务覆盖了多少个国家和地区？",
     "expected_keywords": ["30"],

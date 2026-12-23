@@ -9,6 +9,10 @@ QUESTIONS_PATH = "eval/eval_questions.json"
 REPORT_JSON = "eval/eval_report.json"
 REPORT_MD = "eval/eval_report.md"
 
+# 示例价格：元 / 百万 token，以你实际账单为准
+PRICE_INPUT_PER_1M = 2.0
+PRICE_OUTPUT_PER_1M = 8.0
+
 REFUSAL_WORDS = [
     "未提及",
     "没有提及",
@@ -40,6 +44,13 @@ def is_refusal(answer):
     return any(w in answer for w in REFUSAL_WORDS)
 
 
+def calc_cost(prompt_tokens, completion_tokens):
+    return (
+        prompt_tokens / 1_000_000 * PRICE_INPUT_PER_1M
+        + completion_tokens / 1_000_000 * PRICE_OUTPUT_PER_1M
+    )
+
+
 def evaluate_one(item):
     question = item["question"]
     keywords = item.get("expected_keywords", [])
@@ -53,7 +64,12 @@ def evaluate_one(item):
         "should_answer": should_answer,
         "answer": "",
         "status": "error",
-        "reason": ""
+        "reason": "",
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "cost_yuan": 0.0,
+        "context_preview": ""
     }
 
     try:
@@ -61,8 +77,17 @@ def evaluate_one(item):
         answer = data.get("answer", "") or ""
         context = data.get("context", "") or ""
 
+        prompt_tokens = data.get("prompt_tokens", 0) or 0
+        completion_tokens = data.get("completion_tokens", 0) or 0
+        total_tokens = data.get("total_tokens", 0) or 0
+        cost = calc_cost(prompt_tokens, completion_tokens)
+
         result["answer"] = answer
         result["context_preview"] = context[:300]
+        result["prompt_tokens"] = prompt_tokens
+        result["completion_tokens"] = completion_tokens
+        result["total_tokens"] = total_tokens
+        result["cost_yuan"] = round(cost, 6)
 
         refused = is_refusal(answer)
         answer_hit = contains_any(answer, keywords)
@@ -98,6 +123,7 @@ def evaluate_one(item):
 
     return result
 
+
 def main():
     with open(QUESTIONS_PATH, "r", encoding="utf-8") as f:
         questions = json.load(f)
@@ -107,7 +133,10 @@ def main():
         print(f"[{i}/{len(questions)}] 测试：{item['question']}")
         r = evaluate_one(item)
         results.append(r)
-        print(f"        状态：{r['status']} | {r['reason']}")
+        print(
+            f"        状态：{r['status']} | {r['reason']} | "
+            f"total_tokens={r['total_tokens']} | cost={r['cost_yuan']}"
+        )
         time.sleep(0.3)
 
     total = len(results)
@@ -120,6 +149,16 @@ def main():
     hallucination = sum(1 for r in results if r["status"] == "hallucination")
     errors = sum(1 for r in results if r["status"] == "error")
 
+    total_prompt_tokens = sum(r["prompt_tokens"] for r in results)
+    total_completion_tokens = sum(r["completion_tokens"] for r in results)
+    total_tokens = sum(r["total_tokens"] for r in results)
+    total_cost = sum(r["cost_yuan"] for r in results)
+
+    avg_prompt_tokens = total_prompt_tokens / total if total else 0
+    avg_completion_tokens = total_completion_tokens / total if total else 0
+    avg_total_tokens = total_tokens / total if total else 0
+    avg_cost = total_cost / total if total else 0
+
     summary = {
         "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "total": total,
@@ -129,7 +168,15 @@ def main():
         "generation_fail": generation_fail,
         "answer_incorrect": answer_incorrect,
         "hallucination": hallucination,
-        "errors": errors
+        "errors": errors,
+        "total_prompt_tokens": total_prompt_tokens,
+        "total_completion_tokens": total_completion_tokens,
+        "total_tokens": total_tokens,
+        "avg_prompt_tokens": round(avg_prompt_tokens, 1),
+        "avg_completion_tokens": round(avg_completion_tokens, 1),
+        "avg_total_tokens": round(avg_total_tokens, 1),
+        "avg_cost_yuan": round(avg_cost, 6),
+        "total_cost_yuan": round(total_cost, 6)
     }
 
     badcases = [r for r in results if r["status"] != "pass"]
@@ -155,6 +202,11 @@ def main():
         f"- 回答未命中关键词：{summary['answer_incorrect']}",
         f"- 幻觉风险：{summary['hallucination']}",
         f"- 执行错误：{summary['errors']}",
+        f"- 平均 prompt_tokens：{summary['avg_prompt_tokens']}",
+        f"- 平均 completion_tokens：{summary['avg_completion_tokens']}",
+        f"- 平均 total_tokens：{summary['avg_total_tokens']}",
+        f"- 平均单次成本：{summary['avg_cost_yuan']} 元",
+        f"- 总成本：{summary['total_cost_yuan']} 元",
         "",
         "## Badcase 明细",
         ""
@@ -170,6 +222,8 @@ def main():
             lines.append(f"- 原因：{r['reason']}")
             lines.append(f"- 预期关键词：{r['expected_keywords']}")
             lines.append(f"- 模型回答：{r['answer']}")
+            lines.append(f"- total_tokens：{r['total_tokens']}")
+            lines.append(f"- 单次成本：{r['cost_yuan']} 元")
             lines.append("")
 
     with open(REPORT_MD, "w", encoding="utf-8") as f:
