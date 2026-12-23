@@ -13,13 +13,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 import sqlite3
 import datetime
-import tiktoken
 import re
-
-enc = tiktoken.get_encoding("cl100k_base")
-
-def token_len(text: str) -> int:
-    return len(enc.encode(text))
 
 load_dotenv()
 
@@ -38,6 +32,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+SOURCE_NAME = "DTCT德塔森特样本册2025.10.pdf"
+
+
 # ================= 初始化 SQLite 数据库 =================
 def init_db():
     conn = sqlite3.connect("qa_history.db")
@@ -55,7 +52,6 @@ def init_db():
         )
     ''')
 
-    # 兼容旧表：缺列自动补
     for col in ["prompt_tokens", "completion_tokens", "total_tokens"]:
         try:
             cursor.execute(f"ALTER TABLE history ADD COLUMN {col} INTEGER DEFAULT 0")
@@ -90,7 +86,7 @@ if collection.count() == 0:
         document_text += page.get_text() + "\n"
     doc.close()
 
-    # 注意：这里必须是 150 字符切分，不要传 length_function
+    # 150 字符切分，不要传 length_function
     text_splitter = RecursiveCharacterTextSplitter(
         chunk_size=150,
         chunk_overlap=30,
@@ -103,13 +99,13 @@ else:
     print(f"✅ 发现历史数据库！已加载 {collection.count()} 个文本块。")
 
 
-# ================= 混合检索：向量 + 关键词兜底 =================
+# ================= 混合检索：向量 + 关键词兜底 + 来源标签 =================
 def retrieve_context(question: str, n_results: int = 4) -> str:
-    # 1. 纯向量检索
+    # 1. 向量检索
     results = collection.query(query_texts=[question], n_results=n_results)
     chunks = list(results["documents"][0]) if results and results.get("documents") else []
 
-    # 2. 从问题中抽取数字/英文/中文2-gram，做关键词兜底
+    # 2. 关键词兜底
     clean_q = re.sub(r"[^\u4e00-\u9fa5A-Za-z0-9%]+", " ", question)
     stop_grams = {
         "公司", "什么", "哪些", "多少", "怎么", "如何", "是否", "包括",
@@ -145,11 +141,11 @@ def retrieve_context(question: str, n_results: int = 4) -> str:
             scored.append((score, doc))
 
     scored.sort(key=lambda x: x[0], reverse=True)
-    # 最多补 2 个关键词命中的块
     for _, doc in scored[:2]:
         chunks.append(doc)
 
-    return "\n".join(chunks)
+    labeled_chunks = [f"[来源: {SOURCE_NAME}]\n{c}" for c in chunks]
+    return "\n\n".join(labeled_chunks)
 
 
 # ================= 定义接口 =================
@@ -164,6 +160,7 @@ def ask_rag(request: QuestionRequest):
     prompt = f"""
     你是严谨的企业助手。请优先且严格根据【参考资料】回答问题。
     如果参考资料中已有相关信息，即使信息不完整，也请基于已有资料归纳回答，未涵盖部分可注明“资料未完整说明”。
+    回答关键结论时，请标注依据来源，格式例如：（来源：{SOURCE_NAME}）。
     只有当参考资料与问题完全无关时，才回答“资料中未提及”。
     禁止编造参考资料之外的结论。
     
@@ -174,12 +171,11 @@ def ask_rag(request: QuestionRequest):
     {request.question}
     """
 
-
     response = client_llm.chat.completions.create(
         model=str(os.getenv("LLM_MODEL", "deepseek-chat")),
         messages=[{"role": "user", "content": prompt}],
-        temperature=0.0,   # 知识库问答要稳定、忠实资料
-        max_tokens=800,    # 给输出留预算，防止超长/浪费
+        temperature=0.0,
+        max_tokens=800,
         timeout=30
     )
 
@@ -213,7 +209,7 @@ def ask_rag(request: QuestionRequest):
 def get_documents():
     return {
         "documents": [
-            {"name": "DTCT德塔森特样本册2025.10.pdf", "chunks": collection.count(), "status": "已解析"}
+            {"name": SOURCE_NAME, "chunks": collection.count(), "status": "已解析"}
         ]
     }
 

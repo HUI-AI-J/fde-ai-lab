@@ -84,6 +84,11 @@ def evaluate_one(item):
 
         result["answer"] = answer
         result["context_preview"] = context[:300]
+        result["source_cited"] = (
+            "来源" in answer
+            or "DTCT" in answer
+            or "样本册" in answer
+        )
         result["prompt_tokens"] = prompt_tokens
         result["completion_tokens"] = completion_tokens
         result["total_tokens"] = total_tokens
@@ -153,6 +158,11 @@ def main():
     total_completion_tokens = sum(r["completion_tokens"] for r in results)
     total_tokens = sum(r["total_tokens"] for r in results)
     total_cost = sum(r["cost_yuan"] for r in results)
+    answerable_results = [r for r in results if r.get("should_answer")]
+    source_cited_count = sum(1 for r in answerable_results if r.get("source_cited"))
+    source_citation_rate = (
+        source_cited_count / len(answerable_results) if answerable_results else 0
+    )
 
     avg_prompt_tokens = total_prompt_tokens / total if total else 0
     avg_completion_tokens = total_completion_tokens / total if total else 0
@@ -176,7 +186,11 @@ def main():
         "avg_completion_tokens": round(avg_completion_tokens, 1),
         "avg_total_tokens": round(avg_total_tokens, 1),
         "avg_cost_yuan": round(avg_cost, 6),
-        "total_cost_yuan": round(total_cost, 6)
+        "total_cost_yuan": round(total_cost, 6),
+        "answerable_total": len(answerable_results),
+        "source_cited_count": source_cited_count,
+        "source_citation_rate": round(source_citation_rate * 100, 2),
+        "faithfulness_risk": hallucination + answer_incorrect,
     }
 
     badcases = [r for r in results if r["status"] != "pass"]
@@ -207,6 +221,10 @@ def main():
         f"- 平均 total_tokens：{summary['avg_total_tokens']}",
         f"- 平均单次成本：{summary['avg_cost_yuan']} 元",
         f"- 总成本：{summary['total_cost_yuan']} 元",
+        f"- 有答案题数：{summary['answerable_total']}",
+        f"- 标注来源数：{summary['source_cited_count']}",
+        f"- 来源引用率：{summary['source_citation_rate']}%",
+        f"- faithfulness 风险：{summary['faithfulness_risk']}",
         "",
         "## Badcase 明细",
         ""
