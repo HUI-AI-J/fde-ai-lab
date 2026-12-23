@@ -107,7 +107,7 @@
   {
     "id": 16,
     "question": "德塔森特在数据中心AI智能管控、机房数字孪生和智能化云运维方面取得了什么成果？",
-    "expected_keywords": ["关键技术", "突破"],
+    "expected_keywords": ["数字孪生", "智能管控", "关键技术", "突破", "运维"],
     "should_answer": true,
     "category": "技术能力"
   },
@@ -128,7 +128,7 @@
   {
     "id": 19,
     "question": "德塔森特的信创适配服务包括哪些方面？",
-    "expected_keywords": ["硬件适配", "软件适配"],
+    "expected_keywords": ["硬件", "软件", "全生态适配", "软硬件"],
     "should_answer": true,
     "category": "解决方案"
   },
