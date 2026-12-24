@@ -1,3 +1,4 @@
+
 # 星辰科技 RAG 智能客服（FDE 实战项目）
 
 基于 FastAPI + Chroma + 中文向量模型 + DeepSeek 的企业级知识库问答系统，支持真实 PDF 解析、混合检索、防幻觉约束、来源标注、Token 成本统计、22 题自动化评估，以及 Vue 后台看板。
@@ -90,4 +91,4 @@ FastAPI (/ask)
 返回 JSON: answer / context / tokens
 ```
 
-![1798080618021](image/README/1798080618021.png)
+![RAG 架构图](image/README/architecture.png)
