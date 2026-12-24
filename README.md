@@ -1,4 +1,3 @@
-
 # 星辰科技 RAG 智能客服（FDE 实战项目）
 
 基于 FastAPI + Chroma + 中文向量模型 + DeepSeek 的企业级知识库问答系统，支持真实 PDF 解析、混合检索、防幻觉约束、来源标注、Token 成本统计、22 题自动化评估，以及 Vue 后台看板。
@@ -71,3 +70,24 @@ FastAPI (/ask)
         └─ SQLite: 保存 time / question / answer / prompt_tokens / completion_tokens / total_tokens
         ▼
 返回 JSON: answer / context / tokens
+
+## 架构流程
+
+```text
+Vue RagDashboard / Swagger /docs
+        │  POST /ask {"question": "..."}
+        ▼
+FastAPI (/ask)
+        │
+        ├─ RagService: 向量检索 Top4 + 关键词兜底 → 带 [来源] 的 context
+        │
+        ├─ Prompt: 严格依据参考资料 + 标注来源 + 防幻觉拒答
+        │
+        ├─ LLM: DeepSeek (temperature=0.0, max_tokens=800) → answer + usage
+        │
+        └─ SQLite: 保存 time / question / answer / prompt_tokens / completion_tokens / total_tokens
+        ▼
+返回 JSON: answer / context / tokens
+```
+
+![1798080618021](image/README/1798080618021.png)
